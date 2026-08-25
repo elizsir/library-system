@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: notification-service
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    port: ${RABBITMQ_PORT}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+    listener:
+      simple:
+        prefetch: 1
+        concurrency: 3
+        max-concurrency: 10
+
+server:
+  port: 8081
+
+logging:
+  level:
+    org.elizsir: DEBUG
+    org.springframework.amqp: DEBUG
+    org.springframework.rabbit: DEBUG
